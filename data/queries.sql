@@ -14,7 +14,7 @@ SELECT *
 FROM voitures
 WHERE prix_par_jour > 300;
 
--- 4. Sort cars from the lowest to the highest price
+-- 4. Sort cars from the lowest to the highest price 
 SELECT marque, modele, prix_par_jour
 FROM voitures
 ORDER BY prix_par_jour ASC;

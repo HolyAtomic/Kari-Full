@@ -1,33 +1,36 @@
+
 <?php
 
 $dbname = "kari";
-$host = "localhost";
-$password = "";   
+$password = "";
 $username = "root";
+$host = "localhost";
 
-function connectdb(){
+function db(){
     global $dbname, $password, $username, $host;
-    try {
 
+    try {
         $pdo = new PDO(
-            "mysql:host=$host;dbname=$dbname;charset=utf8mb4",$username,$password
+            "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
+            $username,
+            $password
         );
 
         $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
         return $pdo;
-        
-    } catch (PDOException $e) {
-        error_log($e->getMessage());
+
+    } catch (PDOException $th) {
         http_response_code(500);
-        die("Service momentanément indisponible. Réessayez plus tard.");
-        }
+        die("Database connection failed.");
+    }
 }
 
-function redirection($url):void{
+function redirect($url): void {
     header("Location: $url");
     exit;
 }
-function e($value): string{
-    return htmlspecialchars((string) $value , ENT_QUOTES, 'UTF-8');
+
+function e($input): string {
+    return htmlspecialchars((string)$input, ENT_QUOTES, 'UTF-8');
 }

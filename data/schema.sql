@@ -57,13 +57,4 @@ ALTER TABLE paiements ADD FOREIGN KEY (id_reservation) REFERENCES reservations (
 
 ALTER TABLE entretiens ADD FOREIGN KEY (id_voiture) REFERENCES voitures (id_voiture);
 
-CREATE TABLE paiements_paiements (
-  paiements_id_reservation int,
-  paiements_mode mode_paiement,
-  PRIMARY KEY (paiements_id_reservation, paiements_mode)
-);
-
-ALTER TABLE paiements_paiements ADD FOREIGN KEY (paiements_id_reservation) REFERENCES paiements (id_reservation);
-
-ALTER TABLE paiements_paiements ADD FOREIGN KEY (paiements_mode) REFERENCES paiements (mode);
 
