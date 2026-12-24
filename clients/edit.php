@@ -1,3 +1,46 @@
+<?php
+require_once __DIR__ . '/../config/db.php';
+$pdo = db();
+
+$id = $_GET['id'];
+$erreurs = [];
+
+$st = $pdo->prepare("SELECT * FROM clients WHERE id_client = ?");
+$st->execute([$id]);
+$client = $st->fetch(PDO::FETCH_ASSOC);
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $nom = $_POST['nom'];
+    $prenom = $_POST['prenom'];
+    $telephone = $_POST['telephone'];
+    $date_obtention_permis = $_POST['date_obtention_permis'];
+    $email = $_POST['email'];
+    $ville = $_POST['ville'];
+
+    if(strlen($nom) < 2 || strlen($nom) > 40)  {
+        $erreurs[] = "Le nom doit contenir entre 2 et 40 caractères.";
+    }
+    if(!preg_match('/^06\d{8}$/', $telephone)) {
+        $erreurs[] = "Le téléphone doit être au format 06XXXXXXXX.";
+    }
+    if($ville == ""){
+      $ville = null;
+    }
+    if($email == ""){
+      $email = null;
+    }
+    if($date_obtention_permis == ""){
+      $date_obtention_permis = null;
+    }
+
+    if (empty($erreurs)) {
+        $st = $pdo->prepare("UPDATE clients SET nom = ?, prenom = ?, telephone = ?, email = ?, ville = ?, date_obtention_permis = ? WHERE id_client = ?");
+        $st->execute([$nom, $prenom, $telephone, $email, $ville, $date_obtention_permis, $id]);
+        redirect('index.php');
+    }
+}
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -26,29 +69,29 @@
         <div class="grid sm:grid-cols-2 gap-4">
         <label class="block">
           <span class="text-sm font-medium">Nom</span>
-          <input type="text" name="nom" value="El Amrani" placeholder="" class="w-full border border-slate-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <input type="text" name="nom" value="<?= e($client['nom']) ?>" placeholder="" class="w-full border border-slate-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
         </label>
         <label class="block">
           <span class="text-sm font-medium">Prénom</span>
-          <input type="text" name="prenom" value="Karim" placeholder="" class="w-full border border-slate-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <input type="text" name="prenom" value="<?= e($client['prenom']) ?>" placeholder="" class="w-full border border-slate-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
         </label>
         </div>
         <label class="block">
           <span class="text-sm font-medium">Téléphone</span>
-          <input type="text" name="telephone" value="0612345601" placeholder="06XXXXXXXX" class="w-full border border-slate-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <input type="text" name="telephone" value="<?= e($client['telephone']) ?>" placeholder="06XXXXXXXX" class="w-full border border-slate-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
         </label>
         <label class="block">
           <span class="text-sm font-medium">Email (facultatif)</span>
-          <input type="email" name="email" value="karim@exemple.ma" placeholder="" class="w-full border border-slate-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <input type="email" name="email" value="<?= e($client['email']) ?>" placeholder="" class="w-full border border-slate-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
         </label>
         <div class="grid sm:grid-cols-2 gap-4">
         <label class="block">
           <span class="text-sm font-medium">Ville (facultatif)</span>
-          <input type="text" name="ville" value="Nador" placeholder="" class="w-full border border-slate-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <input type="text" name="ville" value="<?= e($client['ville']) ?>" placeholder="" class="w-full border border-slate-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
         </label>
         <label class="block">
           <span class="text-sm font-medium">Date du permis (facultatif)</span>
-          <input type="date" name="date_obtention_permis" value="2015-06-10" placeholder="" class="w-full border border-slate-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <input type="date" name="date_obtention_permis" value="<?= e($client['date_obtention_permis']) ?>" placeholder="" class="w-full border border-slate-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
         </label>
         </div>
         <div class="flex gap-3 pt-2">
