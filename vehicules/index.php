@@ -42,7 +42,7 @@
             <td class="p-3"><?= e($v['modele']) ?></td>
             <td class="p-3"><?= e($v['annee']) ?></td>
             <td class="p-3"><?= e($v['carburant']) ?></td>
-            <td class="p-3"><?= e($v['prix_par_jour']) ?> DH</td>
+            <td class="p-3"><?= e($v['prix_par_jour']) ?> Centime</td>
             <td class="p-3"><?= e($v['kilometrage']) ?> c</td>
             <td class="p-3">
               <a href="edit.php?id=<?= e($v['id_voiture']) ?>">Modifier</a>

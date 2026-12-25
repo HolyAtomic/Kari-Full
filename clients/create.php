@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $date_obtention_permis = $_POST['date_obtention_permis'];
     $email = $_POST['email'];
     $ville = $_POST['ville'];
-    $client = $_POST;
+    // $client = $_POST;
 
     if(strlen($nom) < 2 || strlen($nom) > 40)  {
         $erreurs[] = "Le nom doit contenir entre 2 et 40 caractères.";
